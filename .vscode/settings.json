@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "stdio.h": "c",
+        "condition_variable": "c",
+        "endpoints_t.h": "c",
+        "exit_endpoint.h": "c",
+        "stdbool.h": "c",
+        "cjson.h": "c"
+    }
+}
