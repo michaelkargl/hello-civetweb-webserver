@@ -1,4 +1,5 @@
 #include "status_endpoint.h"
+#include "string.h"
 #include "cJSON.h"
 
 static int send_json(struct mg_connection *conn, cJSON *json_obj)
