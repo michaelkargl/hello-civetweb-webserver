@@ -5,6 +5,12 @@
         "endpoints_t.h": "c",
         "exit_endpoint.h": "c",
         "stdbool.h": "c",
-        "cjson.h": "c"
+        "cjson.h": "c",
+        "status_endpoint.h": "c",
+        "*.tcc": "c",
+        "web_host.h": "c",
+        "stddef.h": "c",
+        "cstring": "c",
+        "civetweb.h": "c"
     }
 }
