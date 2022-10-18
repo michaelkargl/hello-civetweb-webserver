@@ -96,7 +96,7 @@ int host_web_application(
         fprintf(stderr, "Unable to start web server instance...\n");
         return 1;
     }
-
+    
     _register_endpoints(cancellation_token);
     application_fn(cancellation_token);
     _await_cancellation(cancellation_token);

@@ -4,25 +4,28 @@
 
 #define REQUEST_TIMEOUT_MS "10000"
 #define ERROR_LOG_FILE "error.log"
-#define PORT "8888,8884"
+#define PORTS "8888,8884"
 
 static bool _cancellation_token = false;
 
 static int app_main(bool *_cancellation_token)
 {
-   printf("Running application...");
+    printf("\n");
+    printf("-------------------------------------------------\n");
+    printf("Running webserver on: http://localhost: " PORTS"\n");
+    printf("-------------------------------------------------\n");
+    printf("\n");
 }
 
 int main()
 {
     return host_web_application((const char *[]){
                                     "listening_ports",
-                                    PORT,
+                                    PORTS,
                                     "request_timeout_ms",
                                     REQUEST_TIMEOUT_MS,
                                     "error_log_file",
                                     ERROR_LOG_FILE,
                                     0},
-                                app_main,
-                                &_cancellation_token);
+                                app_main, &_cancellation_token);
 }
