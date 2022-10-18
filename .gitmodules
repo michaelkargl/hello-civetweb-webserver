@@ -4,3 +4,6 @@
 [submodule "lib/civetweb-lib/civetweb"]
 	path = lib/civetweb-lib/civetweb
 	url = https://github.com/civetweb/civetweb
+[submodule "lib/cJSON/cJSON"]
+	path = lib/cJSON/cJSON
+	url = https://github.com/DaveGamble/cJSON.git
