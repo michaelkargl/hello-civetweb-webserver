@@ -7,3 +7,6 @@
 [submodule "lib/cJSON/cJSON"]
 	path = lib/cJSON/cJSON
 	url = https://github.com/DaveGamble/cJSON.git
+[submodule "lib/http_status_codes_cpp_lib/http-status-codes-cpp"]
+	path = lib/http_status_codes_cpp_lib/http-status-codes-cpp
+	url = https://github.com/j-ulrich/http-status-codes-cpp.git

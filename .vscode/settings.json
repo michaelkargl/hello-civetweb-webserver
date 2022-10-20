@@ -11,6 +11,13 @@
         "web_host.h": "c",
         "stddef.h": "c",
         "cstring": "c",
-        "civetweb.h": "c"
+        "civetweb.h": "c",
+        "cstddef": "c",
+        "functional": "c",
+        "base_controller.h": "c",
+        "string.h": "c",
+        "status_controller.h": "c",
+        "http_status_codes.h": "c",
+        "httpstatuscodes_c.h": "c"
     }
 }

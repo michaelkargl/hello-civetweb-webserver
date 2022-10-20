@@ -1,15 +1,13 @@
 #include "web_host.h"
 #include "civetweb.h"
 #include "stdio.h"
-#include "status_endpoint.h"
-#include "exit_endpoint.h"
+#include "status_controller.h"
+#include "exit_controller.h"
 #include "string.h"
 #include <unistd.h>
 
 #define LOGGING_DISABLED 1
 #define LOGGING_ENABLED 0
-#define STATUS_URI "/status"
-#define EXIT_URI "/exit"
 
 static struct mg_callbacks _event_callbacks;
 static struct mg_context *_webserver_context = NULL;
@@ -42,8 +40,8 @@ static void _initialize_webserver()
 static void _register_endpoints(bool *cancellation_token)
 {
     printf("initializing request handlers...\n");
-    mg_set_request_handler(_webserver_context, STATUS_URI, status_handler, cancellation_token);
-    mg_set_request_handler(_webserver_context, EXIT_URI, exit_handler, cancellation_token);
+    exit_controller__register(_webserver_context, cancellation_token);
+    status_controller__register(_webserver_context, cancellation_token);
 }
 
 static void _stop_webserver()
@@ -96,7 +94,7 @@ int host_web_application(
         fprintf(stderr, "Unable to start web server instance...\n");
         return 1;
     }
-    
+
     _register_endpoints(cancellation_token);
     application_fn(cancellation_token);
     _await_cancellation(cancellation_token);
