@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  c-webserver:
+     build: ./
+     image: "c-webserver:latest"
+     ports:
+       - "8888:8888"
+     networks:
+       - web-net
+networks:
+    web-net:
