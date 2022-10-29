@@ -10,9 +10,6 @@ static http_status_code_t _order_handler(
     cJSON *order_event_message,
     bool *cancellation_token)
 {
-    // to make this example simpler, we assume the happy path
-    // curl -iX POST http://localhost:8888/order -d '{"topic": "bla", "data": { "id":535, "Product":"Thing 535", "Price":633050295 } }'
-
     cJSON *order = cJSON_GetObjectItem(order_event_message, "data");
     printf("Received order %i for product %s with price %i\n",
            cJSON_GetObjectItem(order, "id")->valueint,
@@ -49,18 +46,26 @@ static cJSON *_parse_request_data(struct mg_connection *connection)
     return request_data;
 }
 
+/**
+ * @note To make this example simpler, we assume the happy path.
+ *       Only very rough error checking is done.
+ *       To help with development, here's a happy-path curl command:
+ *       curl -iX POST http://localhost:8888/order -d '{"topic": "bla", "data": { "id":535, "Product":"Thing 535", "Price":633050295 } }'
+ */
 http_status_code_t order_handler(struct mg_connection *connection, void *data)
 {
     bool *cancellation_token = (bool *)data;
 
     cJSON *order_event_message = _parse_request_data(connection);
-    if (order_event_message != NULL)
+    if (order_event_message == NULL)
     {
-        _order_handler(connection, order_event_message, cancellation_token);
+        return HttpStatus_InternalServerError;
     }
+
+    _order_handler(connection, order_event_message, cancellation_token);
     cJSON_Delete(order_event_message);
 
-    base_controller__send_reponse(connection, 200, "", "", 0);
+    base_controller__send_reponse(connection, HttpStatus_OK, NULL, NULL, 0);
     return HttpStatus_OK;
 }
 
