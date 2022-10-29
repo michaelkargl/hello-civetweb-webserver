@@ -3,6 +3,7 @@
 
 #define ORDER_PATH "/order"
 #define ORDER_INPUT_MESSAGE_BUFFER 1024
+#define ORDER_DEBUG_MODE_ENABLED false
 
 static http_status_code_t _order_handler(
     struct mg_connection *connection,
@@ -37,11 +38,13 @@ static cJSON *_parse_request_data(struct mg_connection *connection)
         return NULL;
     }
 
+#if (ORDER_DEBUG_MODE_ENABLED == true)
     const char *json_message = cJSON_PrintUnformatted(request_data);
     {
         printf("Received json request: %s\n", json_message);
     }
     cJSON_free((char *)json_message);
+#endif
 
     return request_data;
 }
