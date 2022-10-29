@@ -8,7 +8,7 @@
 
 static bool _cancellation_token = false;
 
-static int app_main(bool *_cancellation_token)
+static void app_main(bool *_cancellation_token)
 {
     printf("\n");
     printf("-------------------------------------------------\n");

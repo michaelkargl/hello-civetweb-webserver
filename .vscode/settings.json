@@ -18,6 +18,8 @@
         "string.h": "c",
         "status_controller.h": "c",
         "http_status_codes.h": "c",
-        "httpstatuscodes_c.h": "c"
+        "httpstatuscodes_c.h": "c",
+        "exit_controller.h": "c",
+        "order_controller.h": "c"
     }
 }

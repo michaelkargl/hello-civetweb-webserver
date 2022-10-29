@@ -3,6 +3,7 @@
 #include "stdio.h"
 #include "status_controller.h"
 #include "exit_controller.h"
+#include "order_controller.h"
 #include "string.h"
 #include <unistd.h>
 
@@ -42,6 +43,8 @@ static void _register_endpoints(bool *cancellation_token)
     printf("initializing request handlers...\n");
     exit_controller__register(_webserver_context, cancellation_token);
     status_controller__register(_webserver_context, cancellation_token);
+    order_controller__register(_webserver_context, cancellation_token);
+
 }
 
 static void _stop_webserver()
