@@ -1,6 +1,13 @@
 #include "base_controller.h"
 #include "http_status_codes.h"
 
+http_status_code_t base_controller__send_action_result(
+    struct mg_connection *connection,
+    json_action_result_t action_result
+) {
+    return base_controller__send_json(connection, action_result.payload);
+}
+
 http_status_code_t base_controller__send_reponse(
     struct mg_connection *connection,
     uint8_t http_status_code,
