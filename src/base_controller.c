@@ -3,7 +3,7 @@
 
 http_status_code_t base_controller__send_action_result(
     struct mg_connection *connection,
-    json_action_result_t action_result
+    http_action_result_t action_result
 ) {
     return base_controller__send_json(connection, action_result.payload);
 }

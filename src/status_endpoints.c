@@ -1,7 +1,7 @@
 #include "status_endpoints.h"
 #include "stdio.h"
 
-json_action_result_t status_endpoints__GET_status(
+http_action_result_t status_endpoints__GET_status(
     cJSON* payload,
     bool* cancellation_token
 ) {
@@ -9,7 +9,7 @@ json_action_result_t status_endpoints__GET_status(
     const char* uri = cJSON_GetObjectItem(payload, "url")->valuestring;
     printf("%s %s\n", method, uri);
 
-    return (json_action_result_t) {
+    return (http_action_result_t) {
         .status_code = HttpStatus_OK,
         .payload = payload
     };
