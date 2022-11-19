@@ -1,5 +1,5 @@
 #include "status_controller.h"
-#include "status_endpoints.h"
+#include "../../endpoints/status/status_endpoints.h"
 #include "string.h"
 
 #define STATUS_PATH "/status"

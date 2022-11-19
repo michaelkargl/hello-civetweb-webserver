@@ -20,6 +20,11 @@
         "http_status_codes.h": "c",
         "httpstatuscodes_c.h": "c",
         "exit_controller.h": "c",
-        "order_controller.h": "c"
+        "order_controller.h": "c",
+        "application_health_service.h": "c",
+        "http_client.h": "c",
+        "stdint.h": "c",
+        "order_endpoint.h": "c",
+        "exit_endpoints.h": "c"
     }
 }

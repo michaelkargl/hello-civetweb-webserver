@@ -1,9 +1,9 @@
 #include "web_host.h"
 #include "civetweb.h"
 #include "stdio.h"
-#include "status_controller.h"
-#include "exit_controller.h"
-#include "order_controller.h"
+#include "controllers/status/status_controller.h"
+#include "controllers/exit/exit_controller.h"
+#include "controllers/order/order_controller.h"
 #include "string.h"
 #include <unistd.h>
 

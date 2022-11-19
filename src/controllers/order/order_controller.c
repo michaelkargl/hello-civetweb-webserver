@@ -1,21 +1,11 @@
 #include "order_controller.h"
+#include "../../endpoints/order/order_endpoint.h"
 #include "stdio.h"
 
 #define ORDER_PATH "/order"
 #define ORDER_INPUT_MESSAGE_BUFFER 1024
 #define ORDER_DEBUG_MODE_ENABLED false
 
-static http_status_code_t _order_handler(
-    struct mg_connection *connection,
-    cJSON *order_event_message,
-    bool *cancellation_token)
-{
-    cJSON *order = cJSON_GetObjectItem(order_event_message, "data");
-    printf("Received order %i for product %s with price %i\n",
-           cJSON_GetObjectItem(order, "id")->valueint,
-           cJSON_GetObjectItem(order, "product")->valuestring,
-           cJSON_GetObjectItem(order, "price")->valueint);
-}
 
 static cJSON *_parse_request_data(struct mg_connection *connection)
 {
@@ -62,7 +52,7 @@ http_status_code_t order_handler(struct mg_connection *connection, void *data)
         return HttpStatus_InternalServerError;
     }
 
-    _order_handler(connection, order_event_message, cancellation_token);
+    order_endpoint__handle(connection, order_event_message, cancellation_token);
     cJSON_Delete(order_event_message);
 
     base_controller__send_reponse(connection, HttpStatus_OK, NULL, NULL, 0);

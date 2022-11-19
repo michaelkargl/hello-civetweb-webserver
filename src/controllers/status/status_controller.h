@@ -1,7 +1,7 @@
 #pragma once
 #include "stdbool.h"
 #include "civetweb.h"
-#include "base_controller.h"
+#include "../base_controller.h"
 
 /**
  * @brief registers all endpoints of the status controller
