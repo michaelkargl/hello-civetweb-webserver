@@ -45,7 +45,7 @@ static cJSON *_parse_request_data(struct mg_connection *connection)
 http_status_code_t order_handler(struct mg_connection *connection, void *data)
 {
     bool *cancellation_token = (bool *)data;
-
+    
     cJSON *order_event_message = _parse_request_data(connection);
     if (order_event_message == NULL)
     {
