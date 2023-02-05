@@ -1,8 +1,16 @@
-# Hello Ulfius Webserver
+# Hello Civetweb Webserver
 
-This project acts as a playground to find out more about the
-* [Ulfius Webserver](https://github.com/babelouest/ulfius/blob/master/example_programs/simple_example/simple_example.c)
-as an option for the native presence-cube.
+This project acts as a playground to gain experiences with the [CivetWeb] Embedded C/C++ web server as an option for the native presence-cube.
+
+[CivetWeb]: https://civetweb.github.io/civetweb/
+
+## Description
+
+> [CivetWeb] is an easy to use, powerful, C/C++ embeddable web server with optional CGI, SSL and Lua support.
+>
+> CivetWeb can be used by developers as a library, to add web server functionality to an existing application. CivetWeb uses an MIT license.
+>
+> It can also be used by end users as a stand-alone web server. It is available as single executable, no installation is required.
 
 ## Run
 
