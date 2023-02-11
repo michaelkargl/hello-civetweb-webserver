@@ -9,6 +9,7 @@
 #define HTTP_ERROR_BUFFER_SIZE 256
 #define RESPONSE_BUFFER_SIZE 9
 #define HTTP_VERSION "HTTP/1.0"
+#define HTTP_METHOD_GET "GET"
 
 static char error_buffer[HTTP_ERROR_BUFFER_SIZE];
 static char response_buffer[RESPONSE_BUFFER_SIZE];
@@ -34,6 +35,8 @@ static const http_response_t _read_response(struct mg_connection *http_client)
     }
 
     response.status_code = response_info->status_code;
+
+    // TODO: move response reading this into a dedicated function to lessen spaghetti code
 
     bool response_has_content = response_info->content_length > 0;
     if (!response_has_content)
@@ -122,6 +125,21 @@ close_and_return:
     mg_close_connection(http_client);
     return response;
 };
+}
+
+const http_response_t http_client__get(
+    bool use_ssl,
+    const char *host,
+    int port,
+    const char *path
+) {
+    return http_client__invoke_web_request(
+        HTTP_METHOD_GET,
+        use_ssl,
+        host,
+        port,
+        path
+    );
 }
 
 const http_response_t http_client__post(

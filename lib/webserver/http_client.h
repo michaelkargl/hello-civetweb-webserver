@@ -32,7 +32,7 @@ const http_response_t http_client__invoke_web_request(const char* http_method, b
  * @param content_type the payloads content type / mime type
  * @param payload the payload to send in the body of the request
  * @param payload_length the length of the payload to be sent
- * @return const http_response_t 
+ * @return use @ref http_client__free to dispose of reserved space
  */
 const http_response_t http_client__post(
     bool use_ssl,
@@ -42,6 +42,23 @@ const http_response_t http_client__post(
     const char* content_type,
     const char* payload,
     uint16_t payload_length
+);
+
+
+/**
+ * @brief Issues a http GET request
+ * 
+ * @param use_ssl 
+ * @param host the host address of the remote  server to contact
+ * @param port the port of the remote server to contact
+ * @param path the endpoint path to contact
+ * @return use @ref http_client__free to dispose of reserved space
+ */
+const http_response_t http_client__get(
+    bool use_ssl,
+    const char *host,
+    int port,
+    const char *path
 );
 
 /**

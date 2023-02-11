@@ -9,6 +9,8 @@
 
 #define LOGGING_DISABLED 1
 #define LOGGING_ENABLED 0
+#define CANCELATION_MONITORING_INTERVAL_IN_SECONDS 1
+#define CANCELATION_MONITORING_PROGRESS_OUTPUT true
 
 static struct mg_callbacks _event_callbacks;
 static struct mg_context *_webserver_context = NULL;
@@ -44,7 +46,6 @@ static void _register_endpoints(bool *cancellation_token)
     exit_controller__register(_webserver_context, cancellation_token);
     status_controller__register(_webserver_context, cancellation_token);
     order_controller__register(_webserver_context, cancellation_token);
-
 }
 
 static void _stop_webserver()
@@ -67,21 +68,28 @@ static bool _start_webserver(const char *webserver_options[])
     return _webserver_context != NULL;
 }
 
-static void _await_cancellation(bool *_cancellation_token)
+static void _await_cancellation(bool *cancellation_token)
 {
+    printf("Awaiting cancellation...\n");
+    
     // blocking the root thread from closing
-    for (__uint8_t iteration_counter = 1; !*_cancellation_token; iteration_counter++)
+    for (__uint8_t iteration_counter = 1; !*cancellation_token; iteration_counter++)
     {
-        fprintf(stdout, ".");
+#if (CANCELATION_MONITORING_PROGRESS_OUTPUT)
+        fprintf(stdout, *cancellation_token ? "x" : "o");
         bool ten_in_a_row = iteration_counter % 10 == 0;
         if (ten_in_a_row)
         {
             fprintf(stdout, "\n");
+            iteration_counter = 1;
         }
         fflush(stdout);
         fflush(stderr);
-        sleep(1);
+#endif
+        sleep(CANCELATION_MONITORING_INTERVAL_IN_SECONDS);
     }
+
+    printf("Cancelation requested...\n");
 }
 
 int host_web_application(
@@ -99,6 +107,7 @@ int host_web_application(
     }
 
     _register_endpoints(cancellation_token);
+    // TODO: capture and return status code
     application_fn(cancellation_token);
     _await_cancellation(cancellation_token);
     _stop_webserver();
