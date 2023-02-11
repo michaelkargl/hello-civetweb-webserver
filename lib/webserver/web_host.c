@@ -11,9 +11,11 @@
 #define LOGGING_ENABLED 0
 #define CANCELATION_MONITORING_INTERVAL_IN_SECONDS 1
 #define CANCELATION_MONITORING_PROGRESS_OUTPUT true
+#define CANCELATION_REQUESTED (*_cancellation_token == 1)
 
 static struct mg_callbacks _event_callbacks;
 static struct mg_context *_webserver_context = NULL;
+static bool *_cancellation_token = NULL;
 
 static int _log_message(const struct mg_connection *conn, const char *message)
 {
@@ -48,6 +50,10 @@ static void _register_endpoints(bool *cancellation_token)
     order_controller__register(_webserver_context, cancellation_token);
 }
 
+void web_host__stop() {
+    *_cancellation_token = true;
+}
+
 static void _stop_webserver()
 {
     printf("stopping web server...\n");
@@ -55,11 +61,12 @@ static void _stop_webserver()
     {
         return;
     }
-
+    
     mg_stop(_webserver_context);
     printf("Server stopped.\n");
     printf("Bye!\n");
 }
+
 
 static bool _start_webserver(const char *webserver_options[])
 {
@@ -73,7 +80,7 @@ static void _await_cancellation(bool *cancellation_token)
     printf("Awaiting cancellation...\n");
     
     // blocking the root thread from closing
-    for (__uint8_t iteration_counter = 1; !*cancellation_token; iteration_counter++)
+    for (__uint8_t iteration_counter = 1; !CANCELATION_REQUESTED; iteration_counter++)
     {
 #if (CANCELATION_MONITORING_PROGRESS_OUTPUT)
         fprintf(stdout, *cancellation_token ? "x" : "o");
@@ -92,12 +99,13 @@ static void _await_cancellation(bool *cancellation_token)
     printf("Cancelation requested...\n");
 }
 
-int host_web_application(
+int web_host__start(
     const char *webserver_options[],
-    void (*application_fn)(bool *),
+    uint16_t (*application_fn)(bool *),
     bool *cancellation_token)
 {
     printf("starting host...\n");
+    _cancellation_token = cancellation_token;
 
     _initialize_webserver();
     if (!_start_webserver(webserver_options))
@@ -107,10 +115,11 @@ int host_web_application(
     }
 
     _register_endpoints(cancellation_token);
-    // TODO: capture and return status code
-    application_fn(cancellation_token);
+    
+    uint16_t status = application_fn(cancellation_token);
     _await_cancellation(cancellation_token);
     _stop_webserver();
 
-    return 0;
+    printf("PS: Status code: %i\n", status);
+    return status;
 }

@@ -25,7 +25,7 @@ static void app_main(bool *_cancellation_token)
 
 int main()
 {
-    return host_web_application((const char *[]){
+    return web_host__start((const char *[]){
                                     "listening_ports",
                                     PORTS,
                                     "request_timeout_ms",
