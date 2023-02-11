@@ -3,7 +3,7 @@
 #include "http_client.h"
 
 #define STRINGIFY(var) #var
-#define STRINGIFY_VALUE(x) STRINGIFY(x)  //indirection to expand argument macros
+#define STRINGIFY_VALUE(var) STRINGIFY(var)
 
 #define USE_HTTPS true
 #define REQUEST_TIMEOUT_MS "10000"
@@ -13,10 +13,6 @@
 #define LOCALHOST "localhost"
 #define STATUS_ENDPOINT "/status"
 #define PORTS STRINGIFY_VALUE(PORT_HTTP) "," STRINGIFY_VALUE(PORT_HTTPS)
-
-// TODO: move cancelation token into web_host
-static bool _cancellation_token = false;
-
 
 static http_status_code_t _get_application_status()
 {
@@ -40,12 +36,15 @@ static void _test_get_status__given_valid_request__returns_200OK() {
 static int _run_tests(bool *cancellation_token) {
     UNITY_BEGIN();
     RUN_TEST(_test_get_status__given_valid_request__returns_200OK);
-    *cancellation_token = true;
+    
+    web_host__stop();
     return UNITY_END();
 }
 
 int main() {
-    return host_web_application((const char *[]){
+    bool cancellation_token = false;
+
+    return web_host__start((const char *[]){
        "listening_ports",
        PORTS,
        "request_timeout_ms",
@@ -53,7 +52,7 @@ int main() {
        "error_log_file",
        ERROR_LOG_FILE,
        0
-    }, _run_tests, &_cancellation_token);
+    }, _run_tests, &cancellation_token);
 }
 
 int app_main() {

@@ -28,6 +28,7 @@
         "exit_endpoints.h": "c",
         "unity.h": "c",
         "action_results.h": "c",
-        "http_methods.h": "c"
-}
+        "http_methods.h": "c",
+        "unistd.h": "c"
+    }
 }
