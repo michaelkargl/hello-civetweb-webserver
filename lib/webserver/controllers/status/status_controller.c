@@ -46,7 +46,7 @@ int status_handler(struct mg_connection *connection, void *data)
         action_result = status_endpoints__GET_status(json, cancellation_token);
         base_controller__send_action_result(connection, action_result);
     } else {
-        mg_send_http_error(connection, HttpStatus_NotFound, NULL);
+       mg_send_http_error(connection, HttpStatus_NotFound, NULL);
     }
 
     cJSON_Delete(json);

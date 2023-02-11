@@ -1,0 +1,11 @@
+{
+    "name": "webserver",
+    "description": "",
+    "author": "michael.kargl",
+    "version": "0.1",
+    "platforms": [ "native" ],
+    "frameworks": [ "*" ],
+    "dependencies": {
+        "cJSON": "*"
+    }
+}

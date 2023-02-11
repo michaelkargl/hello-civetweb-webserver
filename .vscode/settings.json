@@ -25,6 +25,9 @@
         "http_client.h": "c",
         "stdint.h": "c",
         "order_endpoint.h": "c",
-        "exit_endpoints.h": "c"
-    }
+        "exit_endpoints.h": "c",
+        "unity.h": "c",
+        "action_results.h": "c",
+        "http_methods.h": "c"
+}
 }
